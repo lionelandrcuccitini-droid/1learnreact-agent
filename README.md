@@ -1,92 +1,148 @@
-# LangGraph ReAct Agent Template
+# Agent Learning Roadmap：从零基础到 Agent 工程大师
 
-[![CI](https://github.com/langchain-ai/react-agent/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/langchain-ai/react-agent/actions/workflows/unit-tests.yml)
-[![Open in - LangGraph Studio](https://img.shields.io/badge/Open_in-LangGraph_Studio-00324d.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4NS4zMzMiIGhlaWdodD0iODUuMzMzIiB2ZXJzaW9uPSIxLjAiIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTEzIDcuOGMtNi4zIDMuMS03LjEgNi4zLTYuOCAyNS43LjQgMjQuNi4zIDI0LjUgMjUuOSAyNC41QzU3LjUgNTggNTggNTcuNSA1OCAzMi4zIDU4IDcuMyA1Ni43IDYgMzIgNmMtMTIuOCAwLTE2LjEuMy0xOSAxLjhtMzcuNiAxNi42YzIuOCAyLjggMy40IDQuMiAzLjQgNy42cy0uNiA0LjgtMy40IDcuNkw0Ny4yIDQzSDE2LjhsLTMuNC0zLjRjLTQuOC00LjgtNC44LTEwLjQgMC0xNS4ybDMuNC0zLjRoMzAuNHoiLz48cGF0aCBkPSJNMTguOSAyNS42Yy0xLjEgMS4zLTEgMS43LjQgMi41LjkuNiAxLjcgMS44IDEuNyAyLjcgMCAxIC43IDIuOCAxLjYgNC4xIDEuNCAxLjkgMS40IDIuNS4zIDMuMi0xIC42LS42LjkgMS40LjkgMS41IDAgMi43LS41IDIuNy0xIDAtLjYgMS4xLS44IDIuNi0uNGwyLjYuNy0xLjgtMi45Yy01LjktOS4zLTkuNC0xMi4zLTExLjUtOS44TTM5IDI2YzAgMS4xLS45IDIuNS0yIDMuMi0yLjQgMS41LTIuNiAzLjQtLjUgNC4yLjguMyAyIDEuNyAyLjUgMy4xLjYgMS41IDEuNCAyLjMgMiAyIDEuNS0uOSAxLjItMy41LS40LTMuNS0yLjEgMC0yLjgtMi44LS44LTMuMyAxLjYtLjQgMS42LS41IDAtLjYtMS4xLS4xLTEuNS0uNi0xLjItMS42LjctMS43IDMuMy0yLjEgMy41LS41LjEuNS4yIDEuNi4zIDIuMiAwIC43LjkgMS40IDEuOSAxLjYgMi4xLjQgMi4zLTIuMy4yLTMuMi0uOC0uMy0yLTEuNy0yLjUtMy4xLTEuMS0zLTMtMy4zLTMtLjUiLz48L3N2Zz4=)](https://langgraph-studio.vercel.app/templates/open?githubUrl=https://github.com/langchain-ai/react-agent)
+一条以项目为中心、可执行、可验收的 AI Agent 学习路线。内容覆盖 Python 与 LLM 基础、工具调用、ReAct、RAG 与记忆、工作流与多 Agent、MCP/A2A、评测、可观测性、安全和生产部署，并附带一个可运行的 LangGraph ReAct 实验室。
 
-This template showcases a [ReAct agent](https://arxiv.org/abs/2210.03629) implemented using [LangGraph](https://github.com/langchain-ai/langgraph), designed for [LangGraph Studio](https://github.com/langchain-ai/langgraph-studio). ReAct agents are uncomplicated, prototypical agents that can be flexibly extended to many tools.
+> 最后核验：2026-08-20。Agent 生态变化很快，课程价格、开放状态和 API 以官网为准。
 
-![Graph view in LangGraph studio UI](./static/studio_ui.png)
+## 你会得到什么
 
-The core logic, defined in `src/react_agent/graph.py`, demonstrates a flexible ReAct agent that iteratively reasons about user queries and executes actions, showcasing the power of this approach for complex problem-solving tasks.
+- 一份默认 **32 周、每周 8–12 小时**的零基础路线，以及 8 周和 16 周压缩路径。
+- 每个阶段明确的学习目标、精选资料、实战任务和“毕业标准”。
+- 10 个由浅入深的作品集项目，每个项目都有验收指标。
+- Agent 规格、评测方案、威胁建模和学习复盘模板。
+- 对当前框架与课程的取舍说明，减少在过时教程和框架比较上浪费时间。
 
-## What it does
+## 先建立正确的 Agent 观
 
-The ReAct agent:
+Agent 不是“加了很长提示词的聊天机器人”。工程上更实用的定义是：
 
-1. Takes a user **query** as input
-2. Reasons about the query and decides on an action
-3. Executes the chosen action using available tools
-4. Observes the result of the action
-5. Repeats steps 2-4 until it can provide a final answer
+> Agent 是一个以模型为决策组件、围绕明确目标循环调用工具并根据环境反馈更新状态的软件系统。
 
-By default, it's set up with a basic set of tools, but can be easily extended with custom tools to suit various use cases.
+一个可交付的 Agent 至少应有：目标、状态、工具、控制循环、停止条件、权限边界、可观测轨迹和评测集。任务步骤确定时优先写普通代码或工作流；只有当路径无法预先完整写死、确实需要动态决策时才增加 Agent 自主性。
 
-## Getting Started
+## 路线总览
 
-Assuming you have already [installed LangGraph Studio](https://github.com/langchain-ai/langgraph-studio?tab=readme-ov-file#download), to set up:
+| 阶段 | 周数 | 核心问题 | 必须交付 |
+|---|---:|---|---|
+| 0. 定位与环境 | 0 | 我从哪里开始？ | 环境自检、基线测验、学习计划 |
+| 1. 编程与工程基础 | 1–4 | 如何可靠地调用 API、测试和管理代码？ | Python API 客户端 + 测试 |
+| 2. LLM 应用基础 | 5–7 | 模型、提示、结构化输出、RAG 如何工作？ | 带引用的文档问答系统 |
+| 3. 从零实现单 Agent | 8–11 | 模型如何选择并循环使用工具？ | 不依赖 Agent 框架的 ReAct Agent |
+| 4. 框架与状态化编排 | 12–15 | 如何获得持久化、HITL、恢复和追踪？ | LangGraph 或 OpenAI Agents SDK 项目 |
+| 5. 上下文、记忆与 MCP | 16–19 | Agent 如何获取正确上下文并跨会话工作？ | 记忆助手 + 自建 MCP Server |
+| 6. 工作流与多 Agent | 20–23 | 什么时候拆分角色，如何避免协作失控？ | 可评测的研究/写作多 Agent 系统 |
+| 7. 评测、安全与可观测性 | 24–27 | 如何证明它可靠且权限可控？ | 回归评测集、追踪面板、威胁模型 |
+| 8. 生产与大师阶段 | 28–32+ | 如何稳定、经济地上线并推动前沿？ | 生产级 Capstone + 技术报告 |
 
-1. Create a `.env` file.
+完整阶段说明见 [ROADMAP.md](./ROADMAP.md)，逐周执行表见 [CHECKLIST.md](./CHECKLIST.md)。
+
+## 三种进入方式
+
+### 完全零基础：32 周主线
+
+从第 0 阶段开始，完整做完每个退出考核。不要同时学习多个 Agent 框架。
+
+### 已会 Python/Web 开发：16 周路线
+
+跳过第 1 阶段的视频课，但先通过其退出考核；第 2–7 阶段各压缩为 2 周，第 8 阶段至少留 3 周。
+
+### 已做过 LLM 应用：8 周冲刺
+
+依次完成“原生 ReAct → 状态化框架 → MCP/记忆 → 多 Agent → 评测/安全 → Capstone”。只看对应薄弱项的资料，以作品验收为准。
+
+## 推荐的第一组资源
+
+不要一开始收藏几十门课。先完成这 6 项：
+
+1. 零基础编程：[吴恩达《AI Python for Beginners》](https://www.deeplearning.ai/courses/ai-python-for-beginners)；想补更扎实的测试与面向对象可换成 [Harvard CS50P](https://cs50.harvard.edu/python/)。
+2. LLM 应用：[吴恩达 / OpenAI《ChatGPT Prompt Engineering for Developers》](https://www.deeplearning.ai/courses/chatgpt-prompt-eng)。
+3. Agent 原理主课：[吴恩达《Agentic AI》](https://www.deeplearning.ai/courses/agentic-ai)。它从原生 Python 讲反思、工具、规划、多 Agent 与评测，是本路线的核心课程。
+4. 系统化入门：[Hugging Face Agents Course](https://huggingface.co/learn/agents-course/en/unit0/introduction)。
+5. 工程框架二选一：[OpenAI Agents SDK Quickstart](https://developers.openai.com/api/docs/guides/agents/quickstart) 或 [LangGraph Workflows and Agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)。本仓库实验使用 LangGraph。
+6. 可靠性：[DeepLearning.AI《Evaluating AI Agents》](https://www.deeplearning.ai/courses/evaluating-ai-agents) + [OpenAI Agent Evals](https://developers.openai.com/api/docs/guides/agent-evals)。
+
+全部资源、选择理由和阅读顺序见 [RESOURCES.md](./RESOURCES.md)。
+
+## 学习方法：每周必须闭环
+
+每周按 `20% 学习 + 60% 构建 + 20% 评测与复盘` 分配时间：
+
+1. 先写本周能被验证的目标和最小评测集。
+2. 阅读一个主资源，只做能解释原理的笔记。
+3. 从空文件亲手实现，不以“跑通课程 Notebook”作为完成。
+4. 记录成功率、工具选择正确率、成本、延迟和失败样例。
+5. 写一页复盘：失败模式、一次改动、改动前后数据、下周风险。
+
+框架可以更换，评测数据和工程判断才是可迁移能力。
+
+## 作品集项目
+
+项目从 API 客户端逐步升级到生产级 Agent：
+
+1. 可靠 LLM API 客户端
+2. 结构化信息抽取器
+3. 原生 Python ReAct Agent
+4. 带引用的 Agentic RAG 助手
+5. 跨会话记忆助手
+6. MCP 工具服务器与客户端
+7. 可控的多 Agent 研究团队
+8. Agent 评测与回归平台
+9. 安全的生产 Agent 服务
+10. Capstone：真实用户、真实数据、真实评测
+
+每个项目的功能范围、硬约束、指标和进阶挑战见 [PROJECTS.md](./PROJECTS.md)。
+
+## 仓库结构
+
+```text
+.
+├── README.md                 # 入口与路线总览
+├── ROADMAP.md                # 分阶段学习指南和退出考核
+├── RESOURCES.md              # 官方文档、课程、论文和工具索引
+├── PROJECTS.md               # 10 个项目的规格与验收标准
+├── CHECKLIST.md              # 32 周可勾选执行表
+├── GLOSSARY.md               # Agent 工程术语表
+├── templates/
+│   ├── agent-spec.md         # Agent 设计规格模板
+│   ├── eval-plan.md          # 评测计划模板
+│   ├── threat-model.md       # 安全威胁模型模板
+│   └── weekly-review.md      # 每周复盘模板
+├── src/react_agent/          # 可运行的 LangGraph ReAct 实验室
+└── tests/                    # 单元与集成测试
+```
+
+## 运行仓库内的 ReAct 实验室
+
+要求 Python 3.11+ 和 [uv](https://docs.astral.sh/uv/)。默认搜索工具使用 Tavily，模型可在环境变量中选择。
 
 ```bash
+git clone <your-repository-url>
+cd 1learnreact-agent
+uv sync
 cp .env.example .env
+uv run pytest tests/unit_tests
+uv run langgraph dev
 ```
 
-2. Define required API keys in your `.env` file.
+Windows PowerShell 可用 `Copy-Item .env.example .env` 代替 `cp`。请勿提交 `.env` 或任何 API Key。
 
-The primary [search tool](./src/react_agent/tools.py) [^1] used is [Tavily](https://tavily.com/). Create an API key [here](https://app.tavily.com/sign-in).
+实验室核心是 [src/react_agent/graph.py](./src/react_agent/graph.py)：模型节点决定是否调用工具，工具节点执行动作，条件边控制结束或继续循环。学习时按 [PROJECTS.md](./PROJECTS.md) 的项目 3 为它补上预算、审批、结构化错误和评测。
 
-### Setup Model
+## “大师”不是看完更多课
 
-The defaults values for `model` are shown below:
+当你能持续提供以下证据，才算进入高级 Agent 工程阶段：
 
-```yaml
-model: claude-sonnet-4-5-20250929
-```
+- 能判断某需求应使用普通函数、确定性工作流、单 Agent 还是多 Agent，并解释成本与风险。
+- 能从零实现工具循环，也能在至少一个框架中实现持久化、恢复、流式输出和人工审批。
+- 能设计组件级、轨迹级、端到端和线上评测，并用失败数据驱动改进。
+- 能处理提示注入、越权工具调用、秘密泄漏、数据污染、无限循环和供应链风险。
+- 能部署带鉴权、限流、幂等、重试、追踪、成本预算和回滚的服务。
+- 能复现论文或基准，公开技术报告，并对真实用户结果负责。
 
-Follow the instructions below to get set up, or pick one of the additional options.
+## 维护原则
 
-#### Anthropic
+资源按“官方/原作者优先、能动手、可验证、不过度绑定框架、仍在维护”筛选。框架状态至少每季度复核一次。更新资源前请阅读 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
-To use Anthropic's chat models:
+## License
 
-1. Sign up for an [Anthropic API key](https://console.anthropic.com/) if you haven't already.
-2. Once you have your API key, add it to your `.env` file:
-
-```
-ANTHROPIC_API_KEY=your-api-key
-```
-#### OpenAI
-
-To use OpenAI's chat models:
-
-1. Sign up for an [OpenAI API key](https://platform.openai.com/signup).
-2. Once you have your API key, add it to your `.env` file:
-```
-OPENAI_API_KEY=your-api-key
-```
-
-3. Customize whatever you'd like in the code.
-4. Open the folder LangGraph Studio!
-
-## How to customize
-
-1. **Add new tools**: Extend the agent's capabilities by adding new tools in [tools.py](./src/react_agent/tools.py). These can be any Python functions that perform specific tasks.
-2. **Select a different model**: We default to Anthropic's Claude 3 Sonnet. You can select a compatible chat model using `provider/model-name` via runtime context. Example: `openai/gpt-4-turbo-preview`.
-3. **Customize the prompt**: We provide a default system prompt in [prompts.py](./src/react_agent/prompts.py). You can easily update this via context in the studio.
-
-You can also quickly extend this template by:
-
-- Modifying the agent's reasoning process in [graph.py](./src/react_agent/graph.py).
-- Adjusting the ReAct loop or adding additional steps to the agent's decision-making process.
-
-## Development
-
-While iterating on your graph, you can edit past state and rerun your app from past states to debug specific nodes. Local changes will be automatically applied via hot reload. Try adding an interrupt before the agent calls tools, updating the default system message in `src/react_agent/context.py` to take on a persona, or adding additional nodes and edges!
-
-Follow up requests will be appended to the same thread. You can create an entirely new thread, clearing previous history, using the `+` button in the top right.
-
-You can find the latest (under construction) docs on [LangGraph](https://github.com/langchain-ai/langgraph) here, including examples and other references. Using those guides can help you pick the right patterns to adapt here for your use case.
-
-LangGraph Studio also integrates with [LangSmith](https://smith.langchain.com/) for more in-depth tracing and collaboration with teammates.
-
-[^1]: https://python.langchain.com/docs/concepts/#tools
+[MIT](./LICENSE)
